@@ -5,29 +5,53 @@ import { ProductCard } from '@/components/ProductCard';
 import { useState, useEffect } from 'react';
 
 export default function Shop() {
-  const [products, setProducts] = useState(db.products.getAll());
+  const [products, setProducts] = useState([]);
   const [sortBy, setSortBy] = useState<'name' | 'price' | 'newest'>('newest');
   const [filterMaterial, setFilterMaterial] = useState<string>('all');
+  const [loading, setLoading] = useState(true);
+  const [materials, setMaterials] = useState<string[]>([]);
 
   useEffect(() => {
-    let filtered = [...db.products.getAll()];
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch('/api/products');
+        const allProducts = await response.json();
+        
+        setMaterials(Array.from(new Set(allProducts.map((p: any) => p.material))));
+        
+        let filtered = [...allProducts];
 
-    if (filterMaterial !== 'all') {
-      filtered = filtered.filter((p) => p.material === filterMaterial);
-    }
+        if (filterMaterial !== 'all') {
+          filtered = filtered.filter((p: any) => p.material === filterMaterial);
+        }
 
-    if (sortBy === 'price') {
-      filtered.sort((a, b) => a.price - b.price);
-    } else if (sortBy === 'name') {
-      filtered.sort((a, b) => a.title.localeCompare(b.title));
-    } else if (sortBy === 'newest') {
-      filtered.sort((a, b) => b.year - a.year);
-    }
+        if (sortBy === 'price') {
+          filtered.sort((a: any, b: any) => a.price - b.price);
+        } else if (sortBy === 'name') {
+          filtered.sort((a: any, b: any) => a.title.localeCompare(b.title));
+        } else if (sortBy === 'newest') {
+          filtered.sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        }
 
-    setProducts(filtered);
+        setProducts(filtered);
+      } catch (error) {
+        console.error('Failed to fetch products:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
   }, [sortBy, filterMaterial]);
 
-  const materials = Array.from(new Set(db.products.getAll().map((p) => p.material)));
+  if (loading) {
+    return (
+      <div className="max-w-6xl mx-auto px-4 py-12 text-center">
+        <p>Loading paintings...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
@@ -70,7 +94,7 @@ export default function Shop() {
       {/* Products Grid */}
       <div className="grid md:grid-cols-3 gap-6 mb-12">
         {products.length > 0 ? (
-          products.map((product) => <ProductCard key={product.id} product={product} />)
+          products.map((product: any) => <ProductCard key={product._id} product={product} />)
         ) : (
           <div className="col-span-full text-center py-12 text-gray-500">No paintings found matching your filters.</div>
         )}

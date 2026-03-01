@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { db } from '@/lib/db';
 import { ProductCard } from '@/components/ProductCard';
 
-export default function Home() {
-  const featuredProducts = db.products.getAll().slice(0, 3);
+export default async function Home() {
+  const featuredProducts = (await db.products.getAll()).slice(0, 3);
 
   return (
     <div>
@@ -43,7 +43,7 @@ export default function Home() {
           <h2 className="text-3xl font-bold mb-8 text-center">Featured Paintings</h2>
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product._id} product={product as any} />
             ))}
           </div>
           <div className="text-center">

@@ -1,11 +1,10 @@
 'use client';
 
-import { db } from '@/lib/db';
 import { useState, useEffect } from 'react';
 
 export default function Admin() {
-  const [products, setProducts] = useState(db.products.getAll());
-  const [orders, setOrders] = useState(db.orders.getAll());
+  const [products, setProducts] = useState<any[]>([]);
+  const [orders, setOrders] = useState<any[]>([]);
   const [newProduct, setNewProduct] = useState({
     title: '',
     description: '',
@@ -17,6 +16,35 @@ export default function Admin() {
     condition: 'excellent' as const,
   });
   const [activeTab, setActiveTab] = useState<'products' | 'orders'>('products');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      setLoading(true);
+      const [productsRes, ordersRes] = await Promise.all([
+        fetch('/api/products'),
+        fetch('/api/orders'),
+      ]);
+
+      if (productsRes.ok) {
+        const prods = await productsRes.json();
+        setProducts(prods);
+      }
+
+      if (ordersRes.ok) {
+        const ords = await ordersRes.json();
+        setOrders(ords);
+      }
+    } catch (error) {
+      console.error('Error fetching data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleAddProduct = async () => {
     if (!newProduct.title || !newProduct.artist) {
@@ -48,6 +76,14 @@ export default function Admin() {
           year: new Date().getFullYear(),
           quantity: 1,
           condition: 'excellent',
+        });
+        alert('Product added successfully!');
+      }
+    } catch (error) {
+      console.error('Error adding product:', error);
+      alert('Failed to add product');
+    }
+  };
         });
         alert('Product added successfully!');
       }

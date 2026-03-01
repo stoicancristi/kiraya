@@ -4,7 +4,7 @@ import { db } from '@/lib/db';
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    const product = db.products.getById(id);
+    const product = await db.products.getById(id);
     if (!product) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
@@ -19,7 +19,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   try {
     const { id } = await params;
     const body = await request.json();
-    const product = db.products.update(id, body);
+    const product = await db.products.update(id, body);
     if (!product) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
@@ -33,7 +33,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    const deleted = db.products.delete(id);
+    const deleted = await db.products.delete(id);
     if (!deleted) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
