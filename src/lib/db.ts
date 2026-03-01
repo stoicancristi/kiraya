@@ -42,10 +42,10 @@ export interface Order {
 async function seedDatabase() {
   try {
     await connectDB();
-    const count = await ProductModel.countDocuments();
+    // Always reseed with fresh data (without artist field)
+    await ProductModel.deleteMany({});
     
-    if (count === 0) {
-      const initialProducts = [
+    const initialProducts = [
         {
           title: 'Sunset Over Mountains',
           description: 'A beautiful acrylic painting capturing the warm tones of a sunset over mountain peaks.',
@@ -110,7 +110,6 @@ async function seedDatabase() {
 
       await ProductModel.insertMany(initialProducts);
       console.log('Database seeded with initial products');
-    }
   } catch (error) {
     console.error('Error seeding database:', error);
   }
@@ -120,12 +119,12 @@ export const db = {
   products: {
     getAll: async () => {
       await connectDB();
-      const products = await ProductModel.find({}).lean();
+      const products = await ProductModel.find({}).select('-artist').lean();
       return products.map(p => ({ ...p, _id: p._id?.toString() })) as (Product & { _id: string })[];
     },
     getById: async (id: string) => {
       await connectDB();
-      const product = await ProductModel.findById(id).lean();
+      const product = await ProductModel.findById(id).select('-artist').lean();
       return product as Product | null;
     },
     create: async (product: Omit<Product, '_id'>) => {
