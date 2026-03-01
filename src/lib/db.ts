@@ -50,7 +50,7 @@ async function seedDatabase() {
           title: 'Sunset Child',
           description: 'A beautiful handmade acrylic painting capturing a child playing at sunset.',
           price: 50,
-          image: '/paintings/sunset_child.jpg',
+          image: '/paintings/sunset_child.heic',
           condition: 'excellent',
           dimensions: { width: 10, height: 10, unit: 'cm' as const },
           material: 'Acrylic on canvas',
