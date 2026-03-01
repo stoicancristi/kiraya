@@ -36,7 +36,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <div className="mb-3 space-y-1 text-sm text-gray-700">
           <p>
-            <span className="font-semibold">Artist:</span> {product.artist}
+
           </p>
           <p>
             <span className="font-semibold">Material:</span> {product.material}

@@ -95,10 +95,6 @@ export default function ProductDetail() {
           <div className="bg-green-50 p-6 rounded-lg mb-6">
             <div className="grid grid-cols-2 gap-4 mb-4">
               <div>
-                <p className="text-gray-600 text-sm">Artist</p>
-                <p className="font-semibold">{product.artist}</p>
-              </div>
-              <div>
                 <p className="text-gray-600 text-sm">Year</p>
                 <p className="font-semibold">{product.year}</p>
               </div>

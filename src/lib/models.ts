@@ -18,10 +18,7 @@ const productSchema = new mongoose.Schema(
       type: String,
       default: '/paintings/no-image.jpg',
     },
-    artist: {
-      type: String,
-      required: true,
-    },
+
     condition: {
       type: String,
       enum: ['new', 'good', 'excellent'],

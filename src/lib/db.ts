@@ -7,7 +7,6 @@ export interface Product {
   description: string;
   price: number;
   image: string;
-  artist: string;
   condition: 'new' | 'good' | 'excellent';
   dimensions: {
     width: number;
@@ -52,7 +51,6 @@ async function seedDatabase() {
           description: 'A beautiful acrylic painting capturing the warm tones of a sunset over mountain peaks.',
           price: 45,
           image: '/paintings/sunset-mountains.jpg',
-          artist: 'Sarah Johnson',
           condition: 'excellent',
           dimensions: { width: 10, height: 10, unit: 'cm' as const },
           material: 'Acrylic on canvas',
@@ -65,7 +63,6 @@ async function seedDatabase() {
           description: 'Dynamic watercolor painting of ocean waves crashing on a sandy beach.',
           price: 50,
           image: '/paintings/ocean-waves.jpg',
-          artist: 'John Smith',
           condition: 'excellent',
           dimensions: { width: 10, height: 10, unit: 'cm' as const },
           material: 'Watercolor on paper',
@@ -78,7 +75,6 @@ async function seedDatabase() {
           description: 'Oil painting of a serene forest path with dappled sunlight.',
           price: 55,
           image: '/paintings/forest-path.jpg',
-          artist: 'Emma Davis',
           condition: 'excellent',
           dimensions: { width: 10, height: 10, unit: 'cm' as const },
           material: 'Oil on canvas',
@@ -91,7 +87,6 @@ async function seedDatabase() {
           description: 'A mesmerizing acrylic painting of a starry night sky.',
           price: 48,
           image: '/paintings/starry-night.jpg',
-          artist: 'Michael Brown',
           condition: 'good',
           dimensions: { width: 10, height: 10, unit: 'cm' as const },
           material: 'Acrylic on canvas',
@@ -104,7 +99,6 @@ async function seedDatabase() {
           description: 'Vibrant acrylic painting of colorful flowers in a garden setting.',
           price: 42,
           image: '/paintings/garden-flowers.jpg',
-          artist: 'Lisa Anderson',
           condition: 'excellent',
           dimensions: { width: 10, height: 10, unit: 'cm' as const },
           material: 'Acrylic on canvas',

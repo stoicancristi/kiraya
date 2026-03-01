@@ -9,7 +9,6 @@ export default function Admin() {
     title: '',
     description: '',
     price: 0,
-    artist: '',
     material: 'Acrylic on canvas',
     year: new Date().getFullYear(),
     quantity: 1,
@@ -47,8 +46,8 @@ export default function Admin() {
   };
 
   const handleAddProduct = async () => {
-    if (!newProduct.title || !newProduct.artist) {
-      alert('Please fill in all required fields');
+    if (!newProduct.title) {
+      alert('Please fill in title');
       return;
     }
 
@@ -71,7 +70,6 @@ export default function Admin() {
           title: '',
           description: '',
           price: 0,
-          artist: '',
           material: 'Acrylic on canvas',
           year: new Date().getFullYear(),
           quantity: 1,
@@ -144,13 +142,6 @@ export default function Admin() {
                 className="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-700 h-24"
               />
               <div className="grid md:grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  placeholder="Artist Name"
-                  value={newProduct.artist}
-                  onChange={(e) => setNewProduct({ ...newProduct, artist: e.target.value })}
-                  className="p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700"
-                />
                 <input
                   type="number"
                   placeholder="Price ($)"

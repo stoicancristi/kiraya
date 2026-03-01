@@ -136,7 +136,7 @@ export default function Cart() {
 
                 <div className="flex-1">
                   <h3 className="font-bold text-lg">{item.product?.title}</h3>
-                  <p className="text-gray-600 text-sm mb-2">By {item.product?.artist}</p>
+
                   <p className="text-green-700 font-bold mb-4">${item.product?.price}</p>
 
                   <div className="flex items-center gap-4">
