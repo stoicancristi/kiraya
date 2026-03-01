@@ -19,7 +19,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
-      <div className="relative h-32 bg-gray-200 flex items-center justify-center overflow-hidden">
+      <div className="relative h-56 bg-gray-200 flex items-center justify-center overflow-hidden">
         {product.image && product.image.startsWith('/') && product.image !== '/paintings/no-image.jpg' ? (
           <img src={product.image} alt={product.title} className="w-full h-full object-cover" />
         ) : (
