@@ -2,23 +2,53 @@
 
 import Link from 'next/link';
 import { getCart, removeFromCart, updateCartItem, clearCart } from '@/lib/cart';
-import { db } from '@/lib/db';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+
+interface CartProduct {
+  _id: string;
+  title: string;
+  price: number;
+  artist: string;
+}
 
 export default function Cart() {
   const router = useRouter();
   const [cartItems, setCartItems] = useState(getCart());
+  const [products, setProducts] = useState<Record<string, CartProduct>>({});
   const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setCartItems(getCart());
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        const items = getCart();
+        setCartItems(items);
+
+        if (items.length > 0) {
+          const response = await fetch('/api/products');
+          const allProducts = await response.json();
+          const productMap: Record<string, CartProduct> = {};
+          allProducts.forEach((p: any) => {
+            productMap[p._id] = p;
+          });
+          setProducts(productMap);
+        }
+      } catch (error) {
+        console.error('Failed to fetch products:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
   }, []);
 
   const cartWithProducts = cartItems
     .map((item) => ({
       ...item,
-      product: db.products.getById(item.productId),
+      product: products[item.productId],
     }))
     .filter((item) => item.product);
 
@@ -59,7 +89,7 @@ export default function Cart() {
       if (response.ok) {
         const createdOrder = await response.json();
         clearCart();
-        router.push(`/order-confirmation/${createdOrder.id}`);
+        router.push(`/order-confirmation/${createdOrder._id}`);
       }
     } finally {
       setIsCheckingOut(false);
@@ -72,9 +102,17 @@ export default function Cart() {
         <div className="text-4xl mb-4">🛒</div>
         <h1 className="text-3xl font-bold mb-4">Your Cart is Empty</h1>
         <p className="text-gray-600 mb-8">Start shopping to add paintings to your cart.</p>
-        <Link href="/shop" className="inline-block bg-amber-700 text-white px-8 py-3 rounded-lg font-bold hover:bg-amber-800 transition">
+        <Link href="/shop" className="inline-block bg-green-700 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-800 transition">
           Continue Shopping
         </Link>
+      </div>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div className="max-w-6xl mx-auto px-4 py-12 text-center">
+        <p>Loading cart...</p>
       </div>
     );
   }
@@ -149,7 +187,7 @@ export default function Cart() {
               </div>
               <div className="border-t pt-4 flex justify-between text-lg font-bold">
                 <span>Total</span>
-                <span className="text-amber-700">${total.toFixed(2)}</span>
+                <span className="text-green-700">${total.toFixed(2)}</span>
               </div>
             </div>
 

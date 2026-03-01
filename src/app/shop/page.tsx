@@ -1,11 +1,10 @@
 'use client';
 
-import { db } from '@/lib/db';
 import { ProductCard } from '@/components/ProductCard';
 import { useState, useEffect } from 'react';
 
 export default function Shop() {
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState<any[]>([]);
   const [sortBy, setSortBy] = useState<'name' | 'price' | 'newest'>('newest');
   const [filterMaterial, setFilterMaterial] = useState<string>('all');
   const [loading, setLoading] = useState(true);

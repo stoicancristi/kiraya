@@ -84,14 +84,6 @@ export default function Admin() {
       alert('Failed to add product');
     }
   };
-        });
-        alert('Product added successfully!');
-      }
-    } catch (error) {
-      console.error('Error adding product:', error);
-      alert('Failed to add product');
-    }
-  };
 
   const handleDeleteProduct = async (id: string) => {
     if (!confirm('Are you sure?')) return;
@@ -99,7 +91,7 @@ export default function Admin() {
     try {
       const response = await fetch(`/api/products/${id}`, { method: 'DELETE' });
       if (response.ok) {
-        setProducts(products.filter((p) => p.id !== id));
+        setProducts(products.filter((p) => p._id !== id));
       }
     } catch (error) {
       console.error('Error deleting product:', error);

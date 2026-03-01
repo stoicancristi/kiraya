@@ -1,39 +1,72 @@
 'use client';
 
-import { db } from '@/lib/db';
-import { addToCart } from '@/lib/cart';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { addToCart } from '@/lib/cart';
 import { useParams } from 'next/navigation';
 
 export default function ProductDetail() {
   const params = useParams();
   const productId = params.id as string;
-  const product = db.products.getById(productId);
+  const [product, setProduct] = useState<any>(null);
+  const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch(`/api/products/${productId}`);
+        if (response.ok) {
+          const prod = await response.json();
+          setProduct(prod);
+
+          // Fetch all products to find related ones
+          const allRes = await fetch('/api/products');
+          const allProducts = await allRes.json();
+          const related = allProducts
+            .filter((p: any) => p._id !== prod._id && p.material === prod.material)
+            .slice(0, 3);
+          setRelatedProducts(related);
+        }
+      } catch (error) {
+        console.error('Failed to fetch product:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (productId) {
+      fetchProduct();
+    }
+  }, [productId]);
+
+  const handleAddToCart = () => {
+    addToCart(productId, quantity);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 2000);
+  };
+
+  if (loading) {
+    return (
+      <div className="max-w-6xl mx-auto px-4 py-12 text-center">
+        <p>Loading product...</p>
+      </div>
+    );
+  }
 
   if (!product) {
     return (
       <div className="max-w-6xl mx-auto px-4 py-12 text-center">
         <h1 className="text-2xl font-bold mb-4">Product Not Found</h1>
-        <Link href="/shop" className="text-amber-700 hover:text-amber-800">
+        <Link href="/shop" className="text-green-700 hover:text-green-800">
           Back to Shop
         </Link>
       </div>
     );
   }
-
-  const handleAddToCart = () => {
-    addToCart(product.id, quantity);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
-  };
-
-  const relatedProducts = db.products
-    .getAll()
-    .filter((p) => p.id !== product.id && p.material === product.material)
-    .slice(0, 3);
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
@@ -98,7 +131,7 @@ export default function ProductDetail() {
               max={product.quantity}
               value={quantity}
               onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
-              className="w-24 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700"
+              className="w-24 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-700"
               disabled={!product.inStock}
             />
             <button
@@ -130,7 +163,7 @@ export default function ProductDetail() {
           <h2 className="text-2xl font-bold mb-6">Related Paintings</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {relatedProducts.map((p) => (
-              <Link key={p.id} href={`/product/${p.id}`} className="hover:shadow-lg transition rounded-lg overflow-hidden">
+              <Link key={p._id} href={`/product/${p._id}`} className="hover:shadow-lg transition rounded-lg overflow-hidden">
                 <div className="bg-gray-200 h-40 flex items-center justify-center">
                   <div className="text-center text-gray-400">
                     <div className="text-3xl mb-1">🎨</div>

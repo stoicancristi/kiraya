@@ -1,19 +1,18 @@
 'use client';
 
 import Link from 'next/link';
-import { Product } from '@/lib/db';
 import { addToCart } from '@/lib/cart';
 import { useState } from 'react';
 
 interface ProductCardProps {
-  product: Product;
+  product: any;
 }
 
 export function ProductCard({ product }: ProductCardProps) {
   const [added, setAdded] = useState(false);
 
   const handleAddToCart = () => {
-    addToCart(product.id, 1);
+    addToCart(product._id, 1);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
@@ -55,7 +54,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <div className="flex gap-2">
-          <Link href={`/product/${product.id}`} className="flex-1 bg-green-100 text-green-700 py-2 rounded text-center font-semibold hover:bg-green-200 transition">
+          <Link href={`/product/${product._id}`} className="flex-1 bg-green-100 text-green-700 py-2 rounded text-center font-semibold hover:bg-green-200 transition">
             View Details
           </Link>
           <button
